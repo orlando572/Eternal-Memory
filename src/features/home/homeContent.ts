@@ -18,7 +18,7 @@ const contentByCategory: Record<string, HomeContent> = {
     subtitle: "Urnas para honrar a quienes amamos.",
     collection: "Nuestras urnas",
     heading: "Diseños para cada historia",
-    description: "Materiales y formas para conservar su recuerdo. Explora cada urna y conoce sus opciones con calma.",
+    description: "Materiales y formas para conservar su recuerdo. explora cada urna y conoce sus opciones con calma.",
     catalogLabel: "Ver todas las urnas",
   },
   ataudes: {
