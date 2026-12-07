@@ -1,15 +1,20 @@
 import "server-only";
 
 import { AccountAccessError } from "@/features/auth/services/accessService";
+import { isAllowedSameOrigin } from "@/features/checkout/lib/origin";
 import { CheckoutError } from "@/features/checkout/lib/validation";
 
 export const checkoutHeaders = { "Cache-Control": "private, no-store", "Vary": "Cookie" };
 
 export function assertSameOrigin(request: Request): void {
-  const origin = request.headers.get("origin");
-  if ((origin && origin !== new URL(request.url).origin) || request.headers.get("sec-fetch-site") === "cross-site") {
-    throw new CheckoutError("INVALID_ORIGIN", "La solicitud no está permitida.", 403);
-  }
+  const allowed = isAllowedSameOrigin({
+    origin: request.headers.get("origin"),
+    secFetchSite: request.headers.get("sec-fetch-site"),
+    host: request.headers.get("host"),
+    forwardedHost: request.headers.get("x-forwarded-host"),
+    siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+  });
+  if (!allowed) throw new CheckoutError("INVALID_ORIGIN", "La solicitud no está permitida.", 403);
 }
 
 export async function readCheckoutBody(request: Request): Promise<unknown> {
