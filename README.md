@@ -23,10 +23,7 @@ Plataforma de comercio electrónico diseñada para la venta y gestión de produc
 - **Checkout:** datos de entrega, personalización con grabado y creación de pedidos con reserva.
 - **Administración:** gestión de productos, variantes, imagen de portada y ajustes de grabado.
 
-### En desarrollo
-
-- Pago de prueba en línea, historial de pedidos del cliente y panel de pedidos del administrador.
-- Planificación detallada en [`docs/planificacion/`](docs/planificacion/).
+---
 
 ## Comandos principales
 
@@ -36,14 +33,3 @@ Plataforma de comercio electrónico diseñada para la venta y gestión de produc
 - `npm run typecheck`: comprueba TypeScript.
 - `npm run build`: compila la aplicación para producción.
 - `npm run start`: ejecuta la versión compilada.
-
-## Documentación
-
-| Carpeta | Contenido |
-| --- | --- |
-| [`docs/diagramas/`](docs/diagramas/) | Arquitectura general y diagramas de clases |
-| [`docs/planificacion/`](docs/planificacion/) | Gestión del proyecto, mejoras de la tienda y Avance 3 |
-| [`docs/specs/`](docs/specs/) | Especificaciones funcionales |
-| [`docs/recursos/`](docs/recursos/) | Material de apoyo de los recursos visuales |
-| [`supabase/`](supabase/) | Migraciones y guía de la base de datos |
-| `DESIGN.md` · `PRODUCT.md` | Guía visual y contexto de producto |
